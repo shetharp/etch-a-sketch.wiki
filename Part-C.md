@@ -14,12 +14,16 @@ For my Etch-a-Sketch, I worked alone and added two features.
 
 
 ### C.1 Upload video of your Etch-a-Sketch in action, being used by someone else in the class!
-### [View Some Sketching!!!](https://drive.google.com/open?id=1g5QW2VUSx5g3MM2h0to2qLFdD8hrhBPI)
+### [View Sketching Video!!!](https://drive.google.com/open?id=1g5QW2VUSx5g3MM2h0to2qLFdD8hrhBPI)
 
 ![Arduino Interface](https://github.com/shetharp/etch-a-sketch/blob/master/ardunio%20interface%20-%20etch-a-sketch.jpeg)
 ![Etch-a-Sketch](https://raw.githubusercontent.com/shetharp/etch-a-sketch/master/etch-a-sketch.jpeg)
 
-### [View Some Sketching!!!](https://drive.google.com/open?id=1g5QW2VUSx5g3MM2h0to2qLFdD8hrhBPI)
-#### View [sensorCode.ino](https://github.com/shetharp/etch-a-sketch/blob/master/sensorCode/sensorCode.ino)
-#### View [server.js](https://github.com/shetharp/etch-a-sketch/blob/master/server.js)
-#### View [client.js](https://github.com/shetharp/etch-a-sketch/blob/master/public/client.js) 
+
+### [View Sketching Video!!!](https://drive.google.com/open?id=1g5QW2VUSx5g3MM2h0to2qLFdD8hrhBPI)
+
+View [sensorCode.ino](https://github.com/shetharp/etch-a-sketch/blob/master/sensorCode/sensorCode.ino)
+
+View [server.js](https://github.com/shetharp/etch-a-sketch/blob/master/server.js)
+
+View [client.js](https://github.com/shetharp/etch-a-sketch/blob/master/public/client.js) 
