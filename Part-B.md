@@ -42,5 +42,7 @@ If our goal is to map these sensor values to the height and width of the user's 
 
 
 ### B.5 How often do you need to be sending data from the Arduino?
-   
+The provided code was sending sensor values from the Arduino to the server every 2.5 seconds. I updated it to 100 milliseconds because that resulted in a much smoother user experience on the client side. This makes sense because our goal is to provide the user as immediate feedback as possible on their actions.
+
+
 ### B.6 Include a copy of the Arduino code, and a copy of your Server and client side code.
