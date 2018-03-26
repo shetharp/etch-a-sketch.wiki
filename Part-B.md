@@ -5,7 +5,7 @@ I am using 2 potentiometers to track the X and Y coordinates. Using two potentio
 
 
 ### B.2 In what format does the server expect the X & Y values from the Arduino?
-The data that we relay from the serial to the server needs to be a comma separated string of the X and Y values. (For example `"0,1023"`. The server code in **server.js** shows us how it parses the data with the following line:
+The data that we relay from the serial to the server needs to be a comma separated string of the X and Y values. For example: `"0,1023"`. The server code in **server.js** shows us how it parses the data with the following line:
 ```javascript
 parser.on('data', function(data) { // on data from the arduino
   // ... omitted code ... //
