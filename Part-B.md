@@ -204,4 +204,5 @@ var firstMessage=true;    // What the first message, to start on the first value
     });
 ```
 
+### [Continue to Part C](https://github.com/shetharp/etch-a-sketch/wiki/Part-C)
 
