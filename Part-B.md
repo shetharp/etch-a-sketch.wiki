@@ -1,12 +1,30 @@
 # Part B. Etch a Sketch
 
-### B.1 Describe which sensors you are using as inputs and 
+### B.1 Describe which sensors you are using as inputs and why.
+I am using 2 potentiometers to track the X and Y coordinates. Using two potentiometers allows us to modify the X and Y coordinates simultaneously. Plus, in terms of user experience, they are very reminiscent of the "knobs" on traditional Etch-a-Sketches. 😊
 
-### B.2 In what format does the server expect the X & Y values from the 
+
+### B.2 In what format does the server expect the X & Y values from the Arduino?
+The data that we relay from the serial to the server needs to be a comma separated string of the X and Y values. (For example `"0,1023"`. The server code in **server.js** shows us how it parses the data with the following line:
+```javascript
+parser.on('data', function(data) { // on data from the arduino
+  // ... omitted code ... //
+  var transmitData = [data.split(',')[0],data.split(',')[1]];
+  // ... omitted code ... //
+});
+```
+
+I wrote my code in **sensorCode.ino** accordingly to match the parsing pattern.
+```c
+String data = String(PositionX) + "," + String(PositionY) + "\r\n";
+Serial.print(data.c_str());
+```
+
+
 
 ### B.3 What else does the Arduino need to do? The sensorCode folder has an almost working example.
     
-### B.4 What range of output X & Y values do you need? Is it better to map the values from the inputs to the outputs in the Arduino code, the Node code or Client code ? Why?
+### B.4 What range of output X & Y values do you need? Is it better to map the values from the inputs to the outputs in the Arduino code, the Node code or Client code? Why?
     
 ### B.5 How often do you need to be sending data from the Arduino?
     
