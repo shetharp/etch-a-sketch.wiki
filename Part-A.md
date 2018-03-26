@@ -32,5 +32,25 @@ socket.on('new-pos', function(newPosition) {
 
 ### A.2 What are the inputs to the drawing function?
 
+The `new-pos` socket function handler takes in one input value, the `newPosition`.
+```javascript
+socket.on('new-pos', function(newPosition) { 
+  // ... code omitted ... //
+});
+```
+
+However, the Sketch drawing context has several drawing attributes that can be specified. Some of these include line cap, stroke color, line width, and position.
+```javascript
+ctx.lineCap = 'round';
+ctx.lineJoin = 'round';
+ctx.fillStyle = ctx.strokeStyle = COLOUR;
+ctx.lineWidth = radius;
+ctx.beginPath();  //begin a adrawing
+ctx.moveTo( previousPosition[0], previousPosition[1] ); // from
+ctx.lineTo( newPosition[0],  newPosition[1]); // to
+ctx.stroke(); // and only draw a stroke
+previousPosition=newPosition; // update to the new position.
+```
+
 ### A.3 How can the screen be cleared?
 
