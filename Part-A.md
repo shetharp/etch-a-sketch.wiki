@@ -14,7 +14,7 @@
 In the **server.js** file, the parser function handler reads the serial port for data from the sensors.
 ```javascript
 parser.on('data', function(data) {
-  ... // code omitted //
+  // ... code omitted ... //
 });
 ```
 If it receives new data from the sensors (that is not the reset signal), it passes the data over to the **client.js** file via an `io.emit('new-pos', transmitData);` call.
@@ -22,7 +22,7 @@ If it receives new data from the sensors (that is not the reset signal), it pass
 The `io.emit` for `'new-pos'` triggers the `socket.on` handler for `new-pos` in **client.js**, which is responsible for drawing to the client. This handler checks to see if the data received is in a new position from the previous position, and if so, draws a line segment to the canvas.
 ```javascript
 socket.on('new-pos', function(newPosition) { 
-  ... // code omitted //
+  // ... code omitted ... //
 });
 ``` 
 
