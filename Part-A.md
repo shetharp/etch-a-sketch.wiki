@@ -53,4 +53,22 @@ previousPosition=newPosition; // update to the new position.
 ```
 
 ### A.3 How can the screen be cleared?
+Clearing happens in a similar way as drawing. In the **server.js** file, the parser function handler reads the serial port for data from the sensors. If it reads a `rst` signal from the sensors, it performs an `io.emit` which relays the information the **client.js**
+```javascript
+parser.on('data', function(data) {
+  // ... code omitted ... //
+  if(data=='rst'){  // if its the 'rst' string call reset
+    io.emit('reset');
+  }
+  // ... code omitted ... //
+});
+```
+The `io.emit` for `'reset'` triggers the `socket.on` function handler for `'reset'`. This calls the `ctx.clear()` function which clears the canvas in the browser.
+```javascript
+socket.on('reset', function() { // on a 'reset' message clean and reste firstMessage
+      firstMessage=true;
+      ctx.clear();
+});
+```
+
 
