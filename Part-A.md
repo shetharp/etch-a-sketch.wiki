@@ -15,6 +15,8 @@ In the **server.js** file, the parser function handler reads the serial port for
 ```javascript
 parser.on('data', function(data) {
   // ... code omitted ... //
+  io.emit('new-pos', transmitData);
+  // ... code omitted ... //
 });
 ```
 If it receives new data from the sensors (that is not the reset signal), it passes the data over to the **client.js** file via an `io.emit('new-pos', transmitData);` call.
