@@ -52,7 +52,7 @@ The provided code was sending sensor values from the Arduino to the server every
 ### B.6 Include a copy of the Arduino code, and a copy of your Server and client side code.
 The below code excerpts only implement my Reset Button and X and Y Potentiometers ([see commit](https://github.com/shetharp/etch-a-sketch/tree/246c07d9265da81a34677d19921cc1f44816b96b)). This code **does not** include my additional features.
 
-**[sensorCode.ino](https://github.com/shetharp/etch-a-sketch/blob/246c07d9265da81a34677d19921cc1f44816b96b/sensorCode/sensorCode.ino)**
+#### **[sensorCode.ino](https://github.com/shetharp/etch-a-sketch/blob/246c07d9265da81a34677d19921cc1f44816b96b/sensorCode/sensorCode.ino)**
 ```cpp
 #define SENSORPINX A4 // x axis
 #define SENSORPINY A3 // y axis
@@ -102,7 +102,7 @@ void loop(){
 }
 ```
 
-**[server.js](https://github.com/shetharp/etch-a-sketch/blob/246c07d9265da81a34677d19921cc1f44816b96b/server.js)**
+#### **[server.js](https://github.com/shetharp/etch-a-sketch/blob/246c07d9265da81a34677d19921cc1f44816b96b/server.js)**
 ```javascript
 
 var express = require('express'); // web server application
@@ -162,7 +162,7 @@ io.on('connect', function(socket) {
 });
 ```
 
-**[client.js](https://github.com/shetharp/etch-a-sketch/blob/246c07d9265da81a34677d19921cc1f44816b96b/public/client.js)**
+#### **[client.js](https://github.com/shetharp/etch-a-sketch/blob/246c07d9265da81a34677d19921cc1f44816b96b/public/client.js)**
 ```javascript
 var COLOUR =  '#505050';  // This is the drawing color
 var radius = 3;           // Constant radio for the line
