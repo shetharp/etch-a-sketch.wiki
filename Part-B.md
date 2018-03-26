@@ -50,9 +50,9 @@ The provided code was sending sensor values from the Arduino to the server every
 
 
 ### B.6 Include a copy of the Arduino code, and a copy of your Server and client side code.
-The below code excerpts only implement my Reset Button and X and Y Potentiometers. This code **does not** include my additional features.
+The below code excerpts only implement my Reset Button and X and Y Potentiometers ([see commit](https://github.com/shetharp/etch-a-sketch/tree/246c07d9265da81a34677d19921cc1f44816b96b)). This code **does not** include my additional features.
 
-**sensorCode.ino**
+**[sensorCode.ino](https://github.com/shetharp/etch-a-sketch/blob/246c07d9265da81a34677d19921cc1f44816b96b/sensorCode/sensorCode.ino)**
 ```cpp
 #define SENSORPINX A4 // x axis
 #define SENSORPINY A3 // y axis
@@ -101,3 +101,107 @@ void loop(){
   }
 }
 ```
+
+**[server.js](https://github.com/shetharp/etch-a-sketch/blob/246c07d9265da81a34677d19921cc1f44816b96b/server.js)**
+```javascript
+
+var express = require('express'); // web server application
+var app = express(); // webapp
+var http = require('http').Server(app); // connects http library to server
+var io = require('socket.io')(http); // connect websocket library to server
+var serverPort = 8000;
+var serialPort = require('serialport'); // serial library
+var readLine = serialPort.parsers.Readline; // read serial data as lines
+
+//---------------------- WEBAPP SERVER SETUP ---------------------------------//
+// use express to create the simple webapp
+app.use(express.static('public')); // find pages in public directory
+
+
+// start the server and say what port it is on
+http.listen(serverPort, function() {
+  console.log('listening on *:%s', serverPort);
+});
+//----------------------------------------------------------------------------//
+
+
+//---------------------- SERIAL COMMUNICATION --------------------------------//
+// start the serial port connection and read on newlines
+const serial = new serialPort('/dev/ttyUSB0', {
+ baudRate:115200
+
+});
+const parser = new readLine({
+  delimiter: '\r\n'
+});
+
+// Read data that is available on the serial port and send it to the websocket
+serial.pipe(parser);
+parser.on('data', function(data) { // on data from the arduino
+  if(data=='rst'){  // if its the 'rst' string call reset
+    io.emit('reset');
+  }else{ // any other data we try to forward by spliting it
+    var transmitData = [data.split(',')[0],data.split(',')[1]];
+    io.emit('new-pos', transmitData);
+  }
+});
+//----------------------------------------------------------------------------//
+
+
+//---------------------- WEBSOCKET COMMUNICATION -----------------------------//
+// this is the websocket event handler and say if someone connects
+// as long as someone is connected, listen for messages
+io.on('connect', function(socket) {
+  console.log('a user connected');
+  io.emit('reset'); // call reset to make sure the website is clean
+
+// if you get the 'disconnect' message, say the user disconnected
+  io.on('disconnect', function() {
+    console.log('user disconnected');
+  });
+});
+```
+
+**[client.js](https://github.com/shetharp/etch-a-sketch/blob/246c07d9265da81a34677d19921cc1f44816b96b/public/client.js)**
+```javascript
+var COLOUR =  '#505050';  // This is the drawing color
+var radius = 3;           // Constant radio for the line
+var socket = io();        // websocket to the server
+var previousPosition=[0,0]; // previous position to draw a line from
+var ctx = Sketch.create(); //Creating the drawing context
+var firstMessage=true;    // What the first message, to start on the first value
+
+    ctx.container = document.getElementById( 'container' ); //reference drawing canvas
+    ctx.autoclear= false; // making sure it stays
+    ctx.retina='auto';
+    ctx.setup = function() { console.log( 'setup' );} // Setup all variables
+    ctx.keydown= function() { if ( ctx.keys.C ) ctx.clear();} // handeling keydowns
+
+    socket.on('reset', function() { // on a 'reset' message clean and reste firstMessage
+      firstMessage=true;
+      ctx.clear();
+    });
+
+    socket.on('new-pos', function(newPosition) { // handling new sensor values
+
+      //TODO: Map the incoming 10-bit numbers to the height and width of the screen.
+      // See https://github.com/soulwire/sketch.js/wiki/API for sketch references
+
+      if(firstMessage){ // if its the first message store that value as previous
+        firstMessage=false;
+        previousPosition=newPosition;
+      }else{ // any other message we use to draw.
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.fillStyle = ctx.strokeStyle = COLOUR;
+        ctx.lineWidth = radius;
+        ctx.beginPath();  //begin a adrawing
+        ctx.moveTo( previousPosition[0], previousPosition[1] ); // from
+        ctx.lineTo( newPosition[0],  newPosition[1]); // to
+        ctx.stroke(); // and only draw a stroke
+        previousPosition=newPosition; // update to the new position.
+       }
+    });
+```
+
+
