@@ -63,7 +63,7 @@ parser.on('data', function(data) {
   // ... code omitted ... //
 });
 ```
-The `io.emit` for `'reset'` triggers the `socket.on` function handler for `'reset'`. This calls the `ctx.clear()` function which clears the canvas in the browser.
+In **client.js**, the `io.emit` for `'reset'` triggers the `socket.on` function handler for `'reset'`. This calls the `ctx.clear()` function which clears the canvas in the browser.
 ```javascript
 socket.on('reset', function() { // on a 'reset' message clean and reste firstMessage
       firstMessage=true;
