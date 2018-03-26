@@ -3,6 +3,8 @@
 ### B.1 Describe which sensors you are using as inputs and why.
 I am using 2 potentiometers to track the X and Y coordinates. Using two potentiometers allows us to modify the X and Y coordinates simultaneously. Plus, in terms of user experience, they are very reminiscent of the "knobs" on traditional Etch-a-Sketches. 😊
 
+I also use a button to trigger a reset signal because it is a quick and uncomplicated way to clear the canvas.
+
 
 ### B.2 In what format does the server expect the X & Y values from the Arduino?
 The data that we relay from the serial to the server needs to be a comma separated string of the X and Y values. For example: `"0,1023"`. The server code in **server.js** shows us how it parses the data with the following line:
@@ -29,9 +31,11 @@ To get the **sensorCode.ino** file to work, I followed most of the hints in the 
 2. I updated and added constants/variables for the pins associated with my sensors.
    * Set X Potentiometer to PIN `A4`
    * Set Y Potentiometer to PIN `A3`
+   * Set Reset Button to PIN `2`.
 3. Implement functionality to read analog values for X and Y Potentiometers.
-4. Format X and Y coordinate values as a comma separated string
-5. Write to the Serial port
+4. Format X and Y coordinate values as a comma separated string.
+5. Read Button state and determine if a reset was triggered
+6. Write to the appropriate signal data to Serial port
 
 
 ### B.4 What range of output X & Y values do you need? Is it better to map the values from the inputs to the outputs in the Arduino code, the Node code or Client code? Why?
@@ -46,3 +50,4 @@ The provided code was sending sensor values from the Arduino to the server every
 
 
 ### B.6 Include a copy of the Arduino code, and a copy of your Server and client side code.
+
