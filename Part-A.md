@@ -71,4 +71,4 @@ socket.on('reset', function() { // on a 'reset' message clean and reste firstMes
 });
 ```
 
-
+### [Continue to Part B](https://github.com/shetharp/etch-a-sketch/wiki/Part-B)
