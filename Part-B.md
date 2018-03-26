@@ -36,6 +36,11 @@ To get the **sensorCode.ino** file to work, I followed most of the hints in the 
 
 ### B.4 What range of output X & Y values do you need? Is it better to map the values from the inputs to the outputs in the Arduino code, the Node code or Client code? Why?
     
+The potentiometer values range from `0 - 1023` which is a 10-bit value. It is a bad idea to map these values upfront in the Arduino code because this lowers the "resolution" of the signal. Since the sensor values and Arduino code are the lowest layer in this pipeline, any loss in resolution here cannot be recovered in later stages (Server-side or Client-side code).
+
+If our goal is to map these sensor values to the height and width of the user's screen, it is best to do the mapping on the Client side. This makes sense because Clients may have screens of varying sizes, but the sensor value range is always known. The Client code can always adapt the sensor values without loss of fidelity to match the screen dimensions.
+
+
 ### B.5 How often do you need to be sending data from the Arduino?
-    
+   
 ### B.6 Include a copy of the Arduino code, and a copy of your Server and client side code.
