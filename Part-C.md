@@ -22,8 +22,8 @@ For my Etch-a-Sketch, I worked alone and added two features.
 
 ### [View Sketching Video!!!](https://drive.google.com/open?id=1g5QW2VUSx5g3MM2h0to2qLFdD8hrhBPI)
 
-View [sensorCode.ino](https://github.com/shetharp/etch-a-sketch/blob/master/sensorCode/sensorCode.ino)
+[View sensorCode.ino](https://github.com/shetharp/etch-a-sketch/blob/master/sensorCode/sensorCode.ino)
 
-View [server.js](https://github.com/shetharp/etch-a-sketch/blob/master/server.js)
+[View server.js](https://github.com/shetharp/etch-a-sketch/blob/master/server.js)
 
-View [client.js](https://github.com/shetharp/etch-a-sketch/blob/master/public/client.js) 
+[View client.js](https://github.com/shetharp/etch-a-sketch/blob/master/public/client.js) 
